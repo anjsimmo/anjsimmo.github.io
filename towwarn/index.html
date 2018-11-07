@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"
+      prefix="cc: http://creativecommons.org/ns#">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,7 +54,7 @@ main {
 
 <body>
 <header>
-<img src="tow-banner.png" width="600" style="max-width: 100%;" />
+<img src="tow-banner.png" alt="" width="600" style="max-width: 100%;" />
 <p class="org">TowWarn</p>
 <h1 class="name">the friendly SMS clearway reminder platform</h1>
 <p>
@@ -105,11 +106,11 @@ Our <a href="towwarn-proposal.pdf">idea proposal</a> was submitted to the 2018 <
 -->
 
 <h2>Mockups</h2>
-<img src="mockup-sign.png" class="image" />
+<img src="mockup-sign.png" alt="Sign mockup" class="image" /><br/>
 
-<img src="mockup-screens.png" class="image" />
+<img src="mockup-screens.png" alt="Screen mockup" class="image" /><br/>
 
-<img src="mockup-form.png" class="image" />
+<img src="mockup-form.png" alt="Form mockup" class="image" />
 
 <h2>Survey</h2>
 
@@ -147,6 +148,56 @@ An SMS or even a call if possible would be really good! Wherever my car is, I'm 
 We acknowledge that there is a selection bias introduced through use of social media to promote the survey, thus part of our proposal is to run a larger formal survey and publish this in collaboration with user experience researchers.
 </p>
 
+<h2>FAQ</h2>
+
+<p>
+<strong>Q: Won't the sticker be hard to read for drivers overtaking a vehicle in a clearway?</strong>
+</p>
+
+<p>
+Using phones while driving creates a safety risk, so we deliberately want to avoid anything that would encourage dangerous behaviour. By placing the sticker on the back of the sign, we are hoping to encourage reports from pedestrians, as well as encouraging friendly reminder reports from local businesses adjacent to a clearway (as vehicles parked near a business are potentially their own customers, friendly reminders that save their customers from being towed are expected to have a positive effect on the reputation of the business).
+</p>
+
+<p>
+<strong>Q: Are the stickers all the same?</strong>
+</p>
+
+<p>
+No. Each sticker encodes a unique identifier for the sign it is attached to so that the QR code / URL will take the user directly to the page for the section of clearway near the sign.
+</p>
+
+<p>
+<strong>Q: Signs are mounted at least 2 metres above the curb, won't this make it difficult for people to read/scan the sticker?</strong>
+</p>
+
+<p>
+We will experiment with the placement of the stickers, but they can potentially be placed anywhere and do not necessarily need to be on the sign itself. E.g. we could place a second (identical) sticker wrapped around the sign pole or on a nearby object to accommodate for human height differences.
+</p>
+
+<p>
+<strong>Q: Why a Premium SMS based model?</strong>
+</p>
+
+<p>
+The cost of sending SMS notifications in Australia is over 9 times higher than other countries such as the US (e.g. as of Nov 2018, <a href="https://aws.amazon.com/sns/sms-pricing/">Amazon Simple Notification Service</a> charges only US$ 0.00645 per SMS in the US, but US$ 0.06097 per SMS in Australia). At 250 tows per week, and a conservative estimate of AU$ 0.09 per SMS, the cost of sending out SMS messages for all towed vehicles in NSW will be AU$ 22.50 per week. While this is still low compared to cost of development, these costs will grow once we factor in friendly reminders being sent out to vehicles that currently aren't being reported and the possibility of more notification types in future. Thus it is desirable to have a means to offset the cost of sending out SMS notifications to keep the system commercially viable.
+</p>
+
+<p>A 19xx Premium SMS number provides a method to collect a small fee from customers who interact with the system without the need to inconvenience them with the need to provide payment details such as a credit card. Phone providers automatically charge this fee to the customer's phone bill when the customer interacts with the Premium SMS number, and is commonly used for scenarios such as SMS voting by TV shows. If our system were to use a Premium SMS number, we would receive a small payment whenever a driver texts back. For example, when they text back the code <code>THANKS</code> to indicate they will move their own vehicle. For customers on certain pre-paid plans that don't allow Premium SMS numbers, or have explicitly opted-out, we plan to offer equivalent functionality via a web browser, albeit less convenient.
+</p>
+
+<p>A variant of this is using a Premium SMS number that people can text in order to conveniently report a vehicle by SMS (an additional benefit of this method is the small fee associated with reporting will deter people from spamming the system with inaccurate reports), or to SMS one's own vehicle location to the premium SMS number in return for a guaranteed SMS reminder to move it later when the clearway is about to come into operation.
+</p>
+
+<p>
+<strong>Q: Do you have a commercial model beyond this?</strong>
+</p>
+
+<p>The national economic cost of congestion in Australia is estimated to almost double from $16.5 billion in 2015 to $30 billion per year by 2030 <a href="https://bitre.gov.au/publications/2015/is_074.aspx">(Bureau of Infrastructure, Transport and Regional Economics)</a>. We hope that by demonstrating the system in NSW as a community driven approach to manage clearway congestion, other states and territories will be keen to invest in funding future developments.</p>
+
+<p>Commercially, this could be achieved by selling a data analysis tool targeted at traffic management centres and decision makers powered by the clearway violation reports collected through our system. Once a sufficiently large database of digital clearway violation reports are collected, these could be correlated with traffic flow data to learn traffic patterns indicative of a clearway violation, and to prioritise vehicles to tow based upon their estimated impact to traffic.</p>
+
+<p>We also plan to introduce other types of notification types (when these are in the customer's interest, and the customer has consented to them) to help fill a gap in the market for geo-based reporting and monitoring. For example, shopping centres could set up QR stickers placed around their car parking area linked to our system to make it easier for the community to report issues in the car park. When someone reports an issue, such as a car blocking the truck delivery zone, the car owner will be directly notified to move (if they have opted-in to notifications). The shopping centre staff can also monitor for all messages associated with nearby parking areas so they can broadcast requests over their PA system in case the car owner doesn't notice the message. By charging the shopping centre a small recurring support fee for customised stickers linked to our system, we could ensure that use of the system remains free for the community to make reports and for vehicle owners to receive notifications.</p>
+
 <h2>Acknowledgements</h2>
 <p>
 A big thank-you to the open data forum team for calling out my (long) list of questions during the information session. I'd also like to thank <a href="http://www.leonardhoon.com/">Leonard Hoon</a> from the <a href="http://www.deakin.edu.au/a2i2">Applied AI Institute</a> for contributing his user experience expertise to explain issues associated with geolocation apps. Finally I'd like to thank everyone who took part in the survey&mdash;these responses helped me tailor the proposal towards building the solution NSW road users need rather than the idea I initially had in mind.
@@ -154,7 +205,7 @@ A big thank-you to the open data forum team for calling out my (long) list of qu
 </main>
 
 <footer>
-<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="ccby.png" /></a><br />This work by <a xmlns:cc="http://creativecommons.org/ns#" href="https://simmons.ai" property="cc:attributionName" rel="cc:attributionURL">Andrew J. Simmons</a> (anjsimmo) is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.<br />
+<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="ccby.png" /></a><br />This work by <a href="https://simmons.ai" property="cc:attributionName" rel="cc:attributionURL">Andrew J. Simmons</a> (anjsimmo) is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.<br />
 Simmons AI is a registered Australian Business. ABN: <a href="https://abr.business.gov.au/ABN/View?abn=56907906500">56 907 906 500</a>
 </footer>
 
