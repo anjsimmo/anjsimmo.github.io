@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TowWarn</title>
 <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
 <link href="buttons.css" rel="stylesheet" />
@@ -37,12 +37,23 @@ main {
   padding: 0;
   margin: 0;
 }
+@media all and (max-width: 1000px) {
+  .org {
+    font-size: 8.5vw;
+  }
+  .name {
+    font-size: 2.9vw;
+  }
+}
+.image {
+  max-width:100%;
+}
 </style>
 </head>
 
 <body>
 <header>
-<img src="tow-banner.png" width="600" />
+<img src="tow-banner.png" width="600" style="max-width: 100%;" />
 <p class="org">TowWarn</p>
 <h1 class="name">the friendly SMS clearway reminder platform</h1>
 <p>
@@ -70,14 +81,35 @@ need to install an app or turn on their GPS.
 </p>
 
 <h2>Submitted Proposal</h2>
+<p>
 Our <a href="towwarn-proposal.pdf">idea proposal</a> was submitted to the 2018 <a href="https://opendata.transport.nsw.gov.au/clearways-innovation-challenge">Clearways Innovation Challenge</a> ran by Transport for NSW.
+</p>
+
+<!--
+<video style="max-width:100%" controls>
+  <source src="http://data.simmons.ai.s3-ap-southeast-2.amazonaws.com/vid/TowWarn-2018-Clearways-Innovation-Challenge.mp4">
+</video>
+-->
+
+<!-- <div class="videoWrapper">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/4TAwHqkt1dw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+-->
+
+<p>
+<a class="btn btn-primary btn-lg" role="button" href="https://www.youtube.com/watch?v=4TAwHqkt1dw">Watch Presentation</a>
+<a class="btn btn-primary btn-lg" role="button" href="clearways-slides.pdf">Slides</a>
+</p>
+
+<!--
+<iframe width="800" height="450" src="https://www.youtube.com/embed/4TAwHqkt1dw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+-->
 
 <h2>Mockups</h2>
-<img src="mockup-sign.png" />
+<img src="mockup-sign.png" class="image" />
 
-<img src="mockup-screens.png" />
+<img src="mockup-screens.png" class="image" />
 
-<img src="mockup-form.png" />
+<img src="mockup-form.png" class="image" />
 
 <h2>Survey</h2>
 
