@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Injury Prevalence Risk Calculator</title>
+
+<!-- Below line uses Bootstrap to display nice drop-down boxes -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+<!-- Colors and styles -->
+<style>
+/* color for neutral probability */
+#pr {
+  color: orange;
+  font-weight: bold;
+}
+/* color for low probability */
+#pr.low {
+  color: lightgreen;
+}
+/* color for high probability */
+#pr.high {
+  color: lightcoral;
+}
+/* show points total in smaller font than probability total */
+#points-line {
+  font-size: small;
+  color: lightgray;
+}
+/* show probability in big font */
+#pr-line {
+  font-size: 2em;
+}
+/* display drop-down boxes in a line */
+.combo {
+  display: inline-block;
+  margin-top: 1em;
+}
+.combo label{
+  padding-right: 1em;
+}
+/* theme for box that shows results */
+#output-box {
+  margin: 1em 1em;
+  padding: 0.5em 2em;
+  background: #222222; /* dark grey background */
+  color: white;        /* white text */
+  width: 24em;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 0.5em;
+}
+/* page layout */
+h1 {
+  margin-top: 1em;
+  text-align: left;
+}
+footer {
+  background: white;
+  color: #666666;
+  position: fixed;
+  bottom: 0.1em;
+  right: 4em;
+  font-size: small;
+}
+#widgets {
+  text-align: center;
+}
+</style>
+
+<body>
+<!-- Main content of the page starts here -->
+<main role="main" class="container">
+
+<h1>Injury Prevalence Risk Calculator</h1>
+
+<p class="lead">
+Select categories to indicate the probability of a player missing a high number of matches (≥ 19 missed matches) during the first five seasons of their career
+</p>
+
+<!-- JavaScript used to automatically create drop-down boxes here -->
+<div id="widgets">
+</div>
+
+<!-- JavaScript will automatically update the points and probability totals here -->
+<div id="output-box">
+<span id="points-line">Points: <span id="points">?</span></span><br />
+<span id="pr-line">Probability: <span id="pr">?</span></span>
+</div>
+
+<footer>
+Created by <a href="https://twitter.com/d_hoffman93">Daniel T. Hoffman</a> and <a href="https://simmons.ai">Andrew J. Simmons</a>.
+</footer>
+
+</main>
+<!-- End of main content -->
+
+<!-- JavaScript -->
+<script>
+
+// The number of points corresponding to 50% probability
+var pointsOffset = 0.66;
+
+// Copy data here in JSON format.
+// You can use https://www.csvjson.com/csv2json to convert from CSV to JSON
+var data = [
+  {
+    "name": "Height",
+    "value": "Any",
+    "points": 0
+  },
+  {
+    "name": "Height",
+    "value": "< 182.5",
+    "points": -0.5
+  },
+  {
+    "name": "Height",
+    "value": "182.5 - 186.9",
+    "points": -0.09
+  },
+  {
+    "name": "Height",
+    "value": "186.9 - 192.5",
+    "points": 0.02
+  },
+  {
+    "name": "Height",
+    "value": "≥ 192.5",
+    "points": 0.47
+  },
+  {
+    "name": "Player postion",
+    "value": "Any",
+    "points": 0
+  },
+  {
+    "name": "Player postion",
+    "value": "Midfielder",
+    "points": -0.14
+  },
+  {
+    "name": "Player postion",
+    "value": "Midfielder-Forward",
+    "points": -0.06
+  },
+  {
+    "name": "Player postion",
+    "value": "General Forward",
+    "points": -0.02
+  },
+  {
+    "name": "Player postion",
+    "value": "General Defender",
+    "points": -0.01
+  },
+  {
+    "name": "Player postion",
+    "value": "Key Forward",
+    "points": 0.18
+  },
+  {
+    "name": "Player postion",
+    "value": "Ruck",
+    "points": 0.64
+  },
+  {
+    "name": "Player postion",
+    "value": "Key Defender",
+    "points": 0.83
+  },
+  {
+    "name": "Body mass",
+    "value": "Any",
+    "points": 0
+  },
+  {
+    "name": "Body mass",
+    "value": "< 80.7",
+    "points": -0.4
+  },
+  {
+    "name": "Body mass",
+    "value": "80.7 - 84.9",
+    "points": -0.2
+  },
+  {
+    "name": "Body mass",
+    "value": "84.9 - 91.5",
+    "points": 0.16
+  },
+  {
+    "name": "Body mass",
+    "value": "≥ 91.5",
+    "points": 0.37
+  },
+  {
+    "name": "Indigenous",
+    "value": "Any",
+    "points": 0
+  },
+  {
+    "name": "Indigenous",
+    "value": "Yes",
+    "points": -0.16
+  },
+  {
+    "name": "Indigenous",
+    "value": "No",
+    "points": 0.01
+  },
+  {
+    "name": "Natural kicking foot",
+    "value": "Any",
+    "points": 0
+  },
+  {
+    "name": "Natural kicking foot",
+    "value": "Left",
+    "points": -0.15
+  },
+  {
+    "name": "Natural kicking foot",
+    "value": "Right",
+    "points": 0.01
+  },
+  {
+    "name": "Age category",
+    "value": "Any",
+    "points": 0
+  },
+  {
+    "name": "Age category",
+    "value": "Old",
+    "points": -0.04
+  },
+  {
+    "name": "Age category",
+    "value": "Young",
+    "points": 0.04
+  }
+];
+
+// Called when when the page loads
+window.onload=function(){
+  loadData();
+  calculate(); // calculate() also needs to be called whenever drop-down boxes change.
+}
+
+// Creates drop-down boxes from data
+function loadData () {
+  data.forEach(function(optionData) {
+    var sel = findOrCreateSel(optionData.name);
+    var opt = document.createElement("option");
+    opt.textContent = optionData.value;
+    opt.setAttribute("value", optionData.points);
+    sel.appendChild(opt);
+  });
+}
+
+// List of drop-down boxes
+var selList = []
+function findOrCreateSel (selName) {
+  var sel = document.getElementById(selName);
+  if (sel === null) {
+    container = document.createElement("div");
+    container.setAttribute("class", "combo");
+    label = document.createElement("label");
+    label.setAttribute("for", selName);
+    label.textContent = selName;
+    container.appendChild(label);
+    container.appendChild(document.createElement("br"));
+    sel = document.createElement("select");
+    sel.setAttribute("class", "form-control");
+    container.appendChild(sel);
+    sel.id = selName;
+    sel.onchange = calculate;
+    selList.push(sel);
+    document.getElementById("widgets").appendChild(container);
+  }
+  return sel;
+};
+
+// (Re-)calculate points and probabilities
+function calculate() {
+  // sum up points from each selected drop-down
+  var total = 0;
+  selList.forEach(function (sel) {
+    total += parseFloat(sel.value);
+  });
+
+  // Round points total to 2 decimal places
+  document.getElementById("points").textContent = total.toFixed(2);
+
+  // Convert to percentage and round to whole number (0 decimal places)
+  document.getElementById("pr").textContent = (pointsToPr(total) * 100).toFixed(0) + "%";
+
+  // Change color depending on the number of points.
+  // The colors are specified at the top of the page in the <style> section.
+
+  // Warn high
+  if (total > 0.5) {
+    // show warning
+    document.getElementById("pr").classList.add("high");
+  } else {
+    // hide warning
+    document.getElementById("pr").classList.remove("high");
+  }
+
+  // Warn low
+  if (total < -0.5) {
+    // show warning
+    document.getElementById("pr").classList.add("low");
+  } else {
+    // hide warning
+    document.getElementById("pr").classList.remove("low");
+  }
+}
+
+// converts points scale to probability scale
+function pointsToPr(points) {
+  return 1/(1 + Math.exp(pointsOffset - points));
+}
+
+</script>
+</body>
+</html>
